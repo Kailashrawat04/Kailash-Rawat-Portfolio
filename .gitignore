@@ -1,0 +1,15 @@
+# Optional asset generation and local previews
+art/*.raw
+art/*.blend*
+art/*.png
+standalone/
+__pycache__/
+*.pyc
+*.tmp
+*.log
+.DS_Store
+Thumbs.db
+.env
+.env.*
+.venv/
+node_modules/

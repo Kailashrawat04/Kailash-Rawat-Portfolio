@@ -1,0 +1,5 @@
+* text=auto
+*.mesh binary
+*.webp binary
+*.pdf binary
+*.woff binary
