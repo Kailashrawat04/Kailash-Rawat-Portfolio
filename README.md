@@ -62,3 +62,4 @@ magick -depth 8 -size 1600x1600 rgba:art/poster.raw -resize 1100x1100 -quality 9
 ```
 
 The Inter and DM Mono licenses are included in `fonts/`.
+py -m http.server 8000 --bind 127.0.0.1 
