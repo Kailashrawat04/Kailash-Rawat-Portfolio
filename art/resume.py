@@ -1,4 +1,4 @@
-"""Refresh the website's skills section, reading view and offline PDF from the public CV."""
+"""Refresh the website's skills, education, reading view and offline PDF from the public CV."""
 from pathlib import Path
 import subprocess, re
 from base64 import b64encode
@@ -65,7 +65,13 @@ out=[f'''<dialog id="resume" aria-labelledby="resume-title">
 for title,items in skills:
     out.append(f'      <div><dt>{esc(title)}</dt><dd>{esc(items)}</dd></div>')
 out.append('    </dl>\n    <h3>Projects</h3>')
-repos = {'aim-simulator':'aim-trainer-step1', 'Agent Platform':'agent-platform'}
+repos = {
+    'VenueVerse': 'venueverse',
+    'Finance Copilot': 'Finance-Copilot',
+    'aim-simulator': 'aim-trainer-step1',
+    'Tasky': 'tasky',
+    'Agent Platform': 'agent-platform',
+}
 for title,kind,bullets in projects:
     heading=esc(title)
     if title in repos:
@@ -102,5 +108,16 @@ start, rest = before.split('<!-- skills-start -->')
 end = rest.split('<!-- skills-end -->')[1]
 skills_html='\n'.join(skill_row(*group) for group in skills)
 before=start+'<!-- skills-start -->\n'+skills_html+'\n      <!-- skills-end -->'+end
+# Keep the About section in step with Education & Training in the PDF.
+rows=[]
+for item,date,extra in education:
+    title,school=item,extra
+    if not school and ', ' in item:
+        title,school=item.rsplit(', ',1)
+    institution=f'<p>{esc(school)}</p>' if school else ''
+    rows.append(f'    <li><span class="dates">{esc(date)}</span><strong>{esc(title)}</strong>{institution}</li>')
+start,rest=before.split('<!-- education-start -->')
+end=rest.split('<!-- education-end -->')[1]
+before=start+'<!-- education-start -->\n'+'\n'.join(rows)+'\n    <!-- education-end -->'+end
 index.write_text(before+'<!-- cv-start -->\n'+'\n'.join(out)+'\n<!-- cv-end -->'+tail)
 print('Built reading view from',len(projects),'projects,',len(skills),'skill groups and',len(education),'education entries.')

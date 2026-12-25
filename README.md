@@ -2,7 +2,7 @@
 
 <img src="assets/astronaut.webp" width="205" align="right" alt="A blue and white astronaut waving against space">
 
-My portfolio brings together five projects, my technical skills and a one-page résumé. Drag the 3D astronaut to turn it or tap it to wave. Explore the laptop previews to see VenueVerse, Finance Copilot, [aim-simulator](https://github.com/Kailashrawat04/aim-trainer-step1), Tasky and [Agent Platform](https://github.com/Kailashrawat04/agent-platform).
+My portfolio brings together five projects, my technical skills and a one-page résumé. Drag the 3D astronaut to turn it or tap it to wave. Explore the laptop previews to see [VenueVerse](https://github.com/Kailashrawat04/venueverse), [Finance Copilot](https://github.com/Kailashrawat04/Finance-Copilot), [aim-simulator](https://github.com/Kailashrawat04/aim-trainer-step1), [Tasky](https://github.com/Kailashrawat04/tasky) and [Agent Platform](https://github.com/Kailashrawat04/agent-platform).
 
 The site uses HTML, CSS and JavaScript modules. WebGL 2 renders the astronaut, with a software fallback for browsers that need it. The 3D model, textures, fonts and PDF are in this repository.
 
@@ -22,7 +22,7 @@ On Windows, use `py` if that is your Python command. On macOS or Linux, try `pyt
 
 | File or folder | What it controls |
 | --- | --- |
-| `index.html` | Navigation, profile, project names, skills, contact and résumé |
+| `index.html` | Navigation, profile, project names, education, skills, contact and résumé |
 | `style.css` | Typography, responsive layout, laptop and project previews |
 | `main.mjs` | Navigation, project details, links and contact interactions |
 | `flight.mjs` | Animation, motion preferences, pointer and keyboard controls |
@@ -35,7 +35,7 @@ On Windows, use `py` if that is your Python command. On macOS or Linux, try `pyt
 
 Edit the biography, availability, contact information and project names in `index.html`. Keep the project buttons in the same order as the project array and preview function in `main.mjs`. The laptop screens and sample financial data are illustrations.
 
-To refresh the skills, résumé preview and download, replace `Kailash_Rawat_CV.pdf` with a web-safe PDF in the same layout. Run `python art/resume.py` with Poppler's `pdftotext` on your PATH. Check the generated sections and both résumé buttons before committing. The website copy omits the phone number.
+To refresh the skills, education, résumé preview and download, replace `Kailash_Rawat_CV.pdf` with a web-safe PDF in the same layout. Run `python art/resume.py` with Poppler's `pdftotext` on your PATH. Check the generated sections and both résumé buttons before committing. The website copy omits the phone number.
 
 To make a portable version with all assets embedded, run `python art/standalone.py`. It writes `standalone/index.html`, which works on its own. Keep the modular source as the editable version.
 

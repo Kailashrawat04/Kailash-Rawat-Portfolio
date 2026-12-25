@@ -29,11 +29,11 @@ const projects=[
  ['VenueVerse','Compare the view from a cinema, cricket or concert seat before booking. I linked each seat on a map to an eye-level 3D camera.',['React','Three.js','React Three Fiber','SQLite'],
   'What will I see from my seat?',
   'The flat map makes it easy to compare prices. To show the actual angle of the view, I use the same seat coordinates to place a camera in 3D. A visitor can switch seats without losing their place in the booking flow.',
-  'The reservation API checks every seat in a group together. If one is already held, it leaves the others available. Otherwise, the group has five minutes to confirm a demo ticket.'],
+  'The reservation API checks every seat in a group together. If one is already held, it leaves the others available. Otherwise, the group has five minutes to confirm a demo ticket.','venueverse.git'],
  ['Finance Copilot','Track expenses, set budgets and ask questions about spending in rupees. I built a dashboard and an assistant that calculates answers from the user’s ledger.',['TypeScript','React','Express','PostgreSQL'],
   'How much did I spend this month?',
   'That question gets tricky when a transfer between two accounts looks like an expense. I kept transfers out of cash flow and used integer paise to keep balances precise.',
-  'Clerk handles sign-in, and the API checks who owns each account. An optional AI classifier receives approved keywords to identify the question. The local rules can answer supported questions without an AI service.','AI-Finance-Copilot'],
+  'Clerk handles sign-in, and the API checks who owns each account. An optional AI classifier receives approved keywords to identify the question. The local rules can answer supported questions without an AI service.','Finance-Copilot.git'],
  ['aim-simulator','A 3D aim trainer for practising quick flicks and tracking moving targets. Play solo or race a friend through the same set of targets.',['JavaScript','Three.js','Vite','SQLite'],
   'When does speed cost you accuracy?',
   'I built drills that record the time between shots, how far the crosshair moves and whether each shot hits. Try hitting six targets in this short practice round.',
@@ -41,7 +41,7 @@ const projects=[
  ['Tasky','A task manager with separate views for admins and team members. Assign work, set priorities and follow progress as deadlines approach.',['React','Node.js','MongoDB'],
   'What should I work on next?',
   'An admin needs to see how a whole team is doing. A team member needs to know what’s due next. I made separate dashboards over the same tasks so each person can focus on those decisions.',
-  'The React interface sends new assignments and progress updates to a Node.js API. MongoDB stores each task’s deadline, priority and status.','tasky'],
+  'The React interface sends new assignments and progress updates to a Node.js API. MongoDB stores each task’s deadline, priority and status.','tasky.git'],
  ['Agent Platform','A local coding assistant for the browser, terminal and VS Code. Review a proposed edit, approve it and undo it if the result needs work.',['TypeScript','Node.js','Monaco Editor','VS Code API'],
   'What will the agent change?',
   'I built a review step that shows the exact edit before the agent writes a file. In this example, the proposed change keeps a missed shot from dropping the score below zero.',
@@ -49,7 +49,7 @@ const projects=[
 
 ]
 const toggles=[...document.querySelectorAll('.switches button')],stage=$('#model-stage'),modal=$('#detail')
-const code=p=>p[6]?'<a class="btn glass" target="_blank" rel="noopener noreferrer" href="https://github.com/Kailashrawat04/'+p[6].replace(/\.git$/,'')+'"><svg><use href="#git"/></svg>Code</a>':''
+const code=p=>p[6]?'<a class="btn glass" aria-label="View '+p[0]+' on GitHub" target="_blank" rel="noopener noreferrer" href="https://github.com/Kailashrawat04/'+p[6].replace(/\.git$/,'')+'"><svg aria-hidden="true"><use href="#git"/></svg>GitHub</a>':''
 function preview(i){
  const head=(name,s)=>'<div class="mockhead"><b>'+name+'</b><span>'+s+'</span></div>'
  if(!i)return '<div class="mock venue">'+head('VenueVerse','Cinema　•　Stadiums')+'<div class="movie"><b>Beyond Orbit</b><span>Screen 01　 /　 7:30 PM</span></div><div class="seatwall">'+Array.from({length:72},(_,n)=>'<i class="'+([42,43].includes(n)?'selected':(n*7%9===2?'taken':''))+'"></i>').join('')+'</div><div class="choices"><span>D7 ＋ D8</span><b>View from seat</b></div></div>'
