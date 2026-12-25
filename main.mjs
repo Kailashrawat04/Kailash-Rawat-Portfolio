@@ -34,28 +34,35 @@ const projects=[
   'How much did I spend this month?',
   'That question gets tricky when a transfer between two accounts looks like an expense. I kept transfers out of cash flow and used integer paise to keep balances precise.',
   'Clerk handles sign-in, and the API checks who owns each account. An optional AI classifier receives approved keywords to identify the question. The local rules can answer supported questions without an AI service.','AI-Finance-Copilot'],
- ['DevConnector','A network for developers to share posts and show their experience, education and GitHub repositories on one profile.',['React','Redux','Express','MongoDB'],
-  'What has this developer built?',
-  'I wanted code samples to sit alongside a developer’s experience. Each profile brings together education and work history stored in MongoDB with repository information from the GitHub API.',
-  'I used Redux to keep profile and feed changes in sync in React. Express checks a JSON Web Token before accepting changes to protected account details.','Devconnector'],
+ ['aim-simulator','A 3D aim trainer for practising quick flicks and tracking moving targets. Play solo or race a friend through the same set of targets.',['JavaScript','Three.js','Vite','SQLite'],
+  'When does speed cost you accuracy?',
+  'I built drills that record the time between shots, how far the crosshair moves and whether each shot hits. Try hitting six targets in this short practice round.',
+  'The coach analyses recent rounds on your device to suggest what to practise next. In a duel, both players see the same target sequence and the server keeps score.','aim-trainer-step1.git'],
  ['Tasky','A task manager with separate views for admins and team members. Assign work, set priorities and follow progress as deadlines approach.',['React','Node.js','MongoDB'],
   'What should I work on next?',
   'An admin needs to see how a whole team is doing. A team member needs to know what’s due next. I made separate dashboards over the same tasks so each person can focus on those decisions.',
   'The React interface sends new assignments and progress updates to a Node.js API. MongoDB stores each task’s deadline, priority and status.','tasky'],
- ['E-Commerce','An online store I built during full-stack training. Shoppers can search the catalogue, narrow down products and manage their cart from a phone or laptop.',['React','Redux','Tailwind CSS'],
-  'How can I narrow down a catalogue?',
-  'I combined product search with filters so shoppers could refine a list without losing their search. I used Redux to keep the cart in sync when customers moved between the catalogue and cart views.',
-  'I built responsive layouts with Tailwind CSS and connected account authentication to the shopping flow.']
+ ['Agent Platform','A local coding assistant for the browser, terminal and VS Code. Review a proposed edit, approve it and undo it if the result needs work.',['TypeScript','Node.js','Monaco Editor','VS Code API'],
+  'What will the agent change?',
+  'I built a review step that shows the exact edit before the agent writes a file. In this example, the proposed change keeps a missed shot from dropping the score below zero.',
+  'The web app, command line and VS Code extension share the same agent logic. Checkpoints let developers undo agent edits, with a check for newer changes before restoring a file.','agent-platform.git']
+
 ]
 const toggles=[...document.querySelectorAll('.switches button')],stage=$('#model-stage'),modal=$('#detail')
-const code=p=>p[6]?'<a class="btn glass" target="_blank" rel="noopener noreferrer" href="https://github.com/Kailashrawat04/'+p[6]+'"><svg><use href="#git"/></svg>Code</a>':''
+const code=p=>p[6]?'<a class="btn glass" target="_blank" rel="noopener noreferrer" href="https://github.com/Kailashrawat04/'+p[6].replace(/\.git$/,'')+'"><svg><use href="#git"/></svg>Code</a>':''
 function preview(i){
  const head=(name,s)=>'<div class="mockhead"><b>'+name+'</b><span>'+s+'</span></div>'
  if(!i)return '<div class="mock venue">'+head('VenueVerse','Cinema　•　Stadiums')+'<div class="movie"><b>Beyond Orbit</b><span>Screen 01　 /　 7:30 PM</span></div><div class="seatwall">'+Array.from({length:72},(_,n)=>'<i class="'+([42,43].includes(n)?'selected':(n*7%9===2?'taken':''))+'"></i>').join('')+'</div><div class="choices"><span>D7 ＋ D8</span><b>View from seat</b></div></div>'
  if(i===1)return '<div class="mock money">'+head('Finance Copilot','Overview　 Accounts　 Budgets')+'<div class="number"><small>Net cash flow</small><b>₹24,800</b><span>Sample month</span></div><div class="bars">'+[37,28,47,72,45,57,81,38,51,60,90,75].map(n=>'<i style="height:'+n+'%"></i>').join('')+'</div><div class="choices"><span>Income　₹46,000</span><span>Expenses　₹21,200</span></div></div>'
- if(i===2)return '<div class="mock dev">'+head('DevConnector','Developers　 Feed　 Profile')+'<div class="profile"><strong>KR</strong><b>Kailash Rawat</b><span>Full-Stack Developer　 •　 Delhi, India</span></div><div class="repos">'+['Finance Copilot','DevConnector','Tasky'].map((x,j)=>'<div><svg><use href="#git"/></svg><b>'+x+'</b><span>'+(j?'JavaScript':'TypeScript')+'</span></div>').join('')+'</div></div>'
+ if(i===2)return '<div class="mock aim-screen">'+head('aim-simulator','GRIDSHOT　 /　 SOLO')+
+   '<div class="range-art">'+rangeScene()+'<div class="reticle"></div>'+
+   '<i class="aimball" style="left:26%;top:42%"></i><i class="aimball" style="left:49%;top:70%"></i><i class="aimball" style="left:72%;top:28%"></i></div>'+
+   '<div class="aim-score"><span>Hits <b>18</b></span><strong>00:24</strong><span>Accuracy <b>90%</b></span></div></div>'
  if(i===3)return '<div class="mock tasks">'+head('Tasky','My tasks　 /　 Board')+'<h4>Project board</h4><div class="kanban">'+['To do','In progress','Done'].map((t,j)=>'<div><b>'+t+'</b><p>'+['Seat picker','Add 3D view','Project setup'][j]+'<i></i></p><p>'+['Ticket export','Test layouts','Create API'][j]+'<i></i></p></div>').join('')+'</div></div>'
- return '<div class="mock tasks store">'+head('Studio Store','New in　　 Apparel　　 Cart')+'<h4>Everyday essentials</h4><div class="kanban">'+['Indigo','Mint','Clay'].map((s,i)=>'<div><div class="shirt"><svg viewBox="0 0 100 100"><path fill="'+['#37458e','#569a89','#c47a4a'][i]+'" d="M35 8 Q50 30 65 8 L82 15 98 41 81 51 76 40 76 91 24 91 24 40 19 51 2 41 18 15Z"/></svg></div><b>'+s+' tee</b><br>₹799</div>').join('')+'</div></div>'
+ return '<div class="mock agent-screen">'+head('<svg viewBox="0 0 32 32"><path fill="#a699ff" d="M2 25 14 4h5l12 21h-7L16.5 12 9 25z"/><path fill="#6ce0b3" d="m12 26 4.5-8 4.5 8z"/></svg>Agent Platform','Editor　 /　 Changes')+
+   '<div class="agent-window"><div class="file-tree"><b>EXPLORER</b><span>⌄ src</span><strong>score.ts</strong><span>arena.ts</span><span>main.ts</span></div>'+
+   '<div class="change-pane"><b>score.ts</b><div class="lines"><span>function miss(score: number) {</span><del>−   return score - 25</del><ins>+   return Math.max(0, score - 25)</ins><span>}</span></div>'+
+   '<div class="pending">Review edit <em>Allow</em></div></div></div></div>'
 }
 function choose(i,animate=true){
  toggles.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)))
@@ -67,6 +74,8 @@ function choose(i,animate=true){
    modal.showModal();modal.scrollTop=0
    if(i===0)stadium()
    if(i===1)ledger()
+   if(i===2)practice()
+   if(i===4)reviewEdit()
  }
  if(animate){
    const el=$('.showcase');el.classList.remove('change');void el.offsetWidth;el.classList.add('change')
@@ -142,4 +151,58 @@ function stadium(){
  canvas.onpointermove=e=>{if(canvas.hasPointerCapture(e.pointerId)){yaw+=(e.clientX-sx)*.012;tilt=Math.min(.82,Math.max(.35,tilt+(e.clientY-sy)*.005));sx=e.clientX;sy=e.clientY;draw()}}
  canvas.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();yaw+=e.key==='ArrowRight'?.16:-.16;draw()}}
  $('.stadium button').onclick=()=>{yaw=.35;tilt=.59;draw()};draw()
+}
+
+
+// The laptop and the short drill share the same perspective practice range.
+function rangeScene(){
+ const floor=Array.from({length:15},(_,i)=>'<path d="M'+(i*40-80)+' 153L'+(i*80-360)+' 222"/>').join('')
+ return '<svg class="range-bg" viewBox="0 0 400 220" preserveAspectRatio="none" aria-hidden="true">'+
+   '<path fill="#121e2b" d="M0 0h400v220H0z"/><path fill="#223349" d="M32 23h336v130H32z"/>'+
+   '<path fill="#1c2a3b" d="M0 220V180l32-27h336l32 27v40z"/>'+
+   '<g stroke="#566a81" stroke-width=".8" opacity=".7">'+floor+
+   '<path d="M0 153h400M0 164h400M0 181h400M0 206h400M0 0l32 23v130L0 180M400 0l-32 23v130l32 27M32 66h336M32 109h336M88 23v130M144 23v130M200 23v130M256 23v130M312 23v130"/></g>'+
+   '<path stroke="#a0c8e4" stroke-width="2" d="M38 14h74m48 0h80m48 0h74"/><path stroke="#ff813f" stroke-width="3" d="M0 53l32 9v77L0 156m400-103-32 9v77l32 17M34 151h332"/>'+
+   '<path stroke="#ff853a" stroke-width="1.5" d="M66 220l75-64m193 64-75-64"/></svg>'
+}
+function practice(){
+ const demo=$('#demo')
+ demo.innerHTML='<div class="trial"><div class="trial-top"><b>Flick practice</b><button type="button">Reset</button></div><div class="range-art">'+rangeScene()+'<button type="button" class="aimball" aria-label="Hit target"></button></div><div class="trial-readout" role="status"></div></div>'
+ const area=demo.querySelector('.range-art'),ball=demo.querySelector('.aimball'),status=demo.querySelector('.trial-readout'),reset=demo.querySelector('.trial-top button')
+ const points=[[26,45],[73,31],[51,68],[24,72],[66,59],[46,28]]
+ let hits=0,attempts=0
+ function render(){
+  const done=hits===points.length
+  ball.hidden=done
+  if(!done){
+   ball.style.left=points[hits][0]+'%'
+   ball.style.top=points[hits][1]+'%'
+  }
+  status.textContent=(done?'Complete · ':'')+hits+' / '+points.length+' hits · '+(attempts?Math.round(hits*100/attempts)+'% accuracy':'Tap the orange target')
+  reset.textContent=done?'Play again':'Reset'
+ }
+ area.onclick=e=>{
+  if(hits===points.length)return
+  attempts++
+  if(e.target===ball)hits++
+  render()
+ }
+ reset.onclick=()=>{hits=attempts=0;render()}
+ render()
+}
+function reviewEdit(){
+ const demo=$('#demo')
+ demo.innerHTML='<div class="review"><div class="trial-top"><b>score.ts</b><button type="button">Apply sample edit</button></div>'+
+  '<div class="lines"><del>− return score - 25</del><ins>+ return Math.max(0, score - 25)</ins></div>'+
+  '<div class="trial-readout" role="status"></div></div>'
+ const button=demo.querySelector('button'),notice=demo.querySelector('[role="status"]')
+ let applied=false
+ function render(){
+  demo.querySelector('del').hidden=applied
+  demo.querySelector('ins').textContent=applied?'return Math.max(0, score - 25)':'+ return Math.max(0, score - 25)'
+  button.textContent=applied?'Undo sample edit':'Apply sample edit'
+  notice.textContent='Starting score 10 · After a miss '+(applied?'0':'−15')
+ }
+ button.onclick=()=>{applied=!applied;render()}
+ render()
 }

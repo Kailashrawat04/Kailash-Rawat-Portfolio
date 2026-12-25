@@ -2,7 +2,7 @@
 
 <img src="assets/astronaut.webp" width="205" align="right" alt="A blue and white astronaut waving against space">
 
-My portfolio brings together five projects, my technical skills and a one-page résumé. Drag the 3D astronaut to turn it or tap it to wave. Explore the laptop previews to see VenueVerse, Finance Copilot, DevConnector, Tasky and the E-Commerce Shopping Platform.
+My portfolio brings together five projects, my technical skills and a one-page résumé. Drag the 3D astronaut to turn it or tap it to wave. Explore the laptop previews to see VenueVerse, Finance Copilot, [aim-simulator](https://github.com/Kailashrawat04/aim-trainer-step1), Tasky and [Agent Platform](https://github.com/Kailashrawat04/agent-platform).
 
 The site uses HTML, CSS and JavaScript modules. WebGL 2 renders the astronaut, with a software fallback for browsers that need it. The 3D model, textures, fonts and PDF are in this repository.
 
@@ -62,4 +62,3 @@ magick -depth 8 -size 1600x1600 rgba:art/poster.raw -resize 1100x1100 -quality 9
 ```
 
 The Inter and DM Mono licenses are included in `fonts/`.
-py -m http.server 8000 --bind 127.0.0.1 

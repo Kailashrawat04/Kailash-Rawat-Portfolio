@@ -65,8 +65,12 @@ out=[f'''<dialog id="resume" aria-labelledby="resume-title">
 for title,items in skills:
     out.append(f'      <div><dt>{esc(title)}</dt><dd>{esc(items)}</dd></div>')
 out.append('    </dl>\n    <h3>Projects</h3>')
+repos = {'aim-simulator':'aim-trainer-step1', 'Agent Platform':'agent-platform'}
 for title,kind,bullets in projects:
-    out.append(f'    <section><h4>{esc(title)}</h4><div class="cv-sub">{esc(kind)}</div><ul>')
+    heading=esc(title)
+    if title in repos:
+        heading=f'<a href="https://github.com/Kailashrawat04/{repos[title]}" target="_blank" rel="noopener noreferrer">{heading}</a>'
+    out.append(f'    <section><h4>{heading}</h4><div class="cv-sub">{esc(kind)}</div><ul>')
     out.extend(f'      <li>{esc(item)}</li>' for item in bullets)
     out.append('    </ul></section>')
 out.append('    <h3>Education &amp; training</h3>')
