@@ -11,7 +11,14 @@ if not data.startswith(b'%PDF-'):
     raise ValueError('Expected a PDF')
 text = subprocess.check_output(['pdftotext', '-layout', str(path), '-'], text=True)
 lines = [s.strip() for s in text.splitlines() if s.strip()]
-name, role, contact = lines[:3]
+name, role = lines[:2]
+phone = ''
+idx = 2
+if re.fullmatch(r'[\d\s+\-()]{7,}', lines[idx]):
+    phone = lines[idx]
+    idx += 1
+contact = lines[idx]
+summary_start = idx + 1
 city,email,git = re.split(r'\s{2,}',contact)
 if '@' not in email or not git.startswith('github.com/'):
     raise ValueError("Check contact fields before refreshing the preview")
@@ -47,6 +54,8 @@ for line in lines[c+1:]:
         education[-1][2]=line
 if len(skills)<1 or len(projects)<1 or any(not bullets for _,_,bullets in projects):
     raise ValueError('The CV structure changed. Review its section headings.')
+tel = re.sub(r'\s+', '', phone)
+phone_html = f'\n    <div class="cv-phone"><a href="tel:{esc(tel)}">{esc(phone)}</a></div>' if phone else ''
 out=[f'''<dialog id="resume" aria-labelledby="resume-title">
   <div class="cv-bar">
     <strong id="resume-title">Resume</strong>
@@ -57,9 +66,9 @@ out=[f'''<dialog id="resume" aria-labelledby="resume-title">
   <div id="cv-hint" role="status"></div>
   <article class="cv-sheet" aria-label="{esc(name)} resume" tabindex="0">
     <h2>{esc(name)}</h2>
-    <div class="cv-role">{esc(role)}</div>
+    <div class="cv-role">{esc(role)}</div>{phone_html}
     <div class="cv-links"><span>{esc(city)}</span><a href="mailto:{esc(email)}">{esc(email)}</a><a href="https://{esc(git)}" target="_blank" rel="noopener noreferrer">{esc(git)}</a></div>
-    <p>{esc(" ".join(lines[3:a]))}</p>
+    <p>{esc(" ".join(lines[summary_start:a]))}</p>
     <h3>Technical skills</h3>
     <dl>''']
 for title,items in skills:

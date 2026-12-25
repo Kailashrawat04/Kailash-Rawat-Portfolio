@@ -269,7 +269,10 @@ dialog .btn{height:3rem;font-size:.95rem}
 .cv-sheet:focus-visible{outline-offset:-3px}
 .cv-sheet h2{font-size:clamp(2.1rem,5vw,2.9rem);color:#122d47;letter-spacing:-.055em}
 .cv-role{color:#096b67;font-size:1.18rem;font-weight:700;margin-top:.4rem}
-.cv-links{display:flex;flex-wrap:wrap;gap:.15rem 1.15rem;font-size:.96rem;margin-top:.6rem}
+.cv-phone{font-size:.96rem;margin-top:.5rem}
+.cv-phone a{color:inherit;text-decoration:none}
+.cv-phone a:hover{color:#056663;text-decoration:underline;text-underline-offset:3px}
+.cv-links{display:flex;flex-wrap:wrap;gap:.15rem 1.15rem;font-size:.96rem;margin-top:.2rem}
 .cv-links a{color:#056663;text-decoration:underline;text-underline-offset:3px}
 .cv-sheet p{color:inherit;font-size:1rem;line-height:1.6;letter-spacing:inherit;margin-top:1.25rem}
 .cv-sheet h3{color:#086863;text-transform:uppercase;letter-spacing:.08em;font-size:.9rem;border-bottom:1px solid #97bfbd;padding-bottom:.56rem;margin:2rem 0 1rem}

@@ -35,7 +35,7 @@ On Windows, use `py` if that is your Python command. On macOS or Linux, try `pyt
 
 Edit the biography, availability, contact information and project names in `index.html`. Keep the project buttons in the same order as the project array and preview function in `main.mjs`. The laptop screens and sample financial data are illustrations.
 
-To refresh the skills, education, résumé preview and download, replace `Kailash_Rawat_CV.pdf` with a web-safe PDF in the same layout. Run `python art/resume.py` with Poppler's `pdftotext` on your PATH. Check the generated sections and both résumé buttons before committing. The website copy omits the phone number.
+To refresh the skills, education, résumé preview and download, replace `Kailash_Rawat_CV.pdf` with a web-safe PDF in the same layout. Run `python art/resume.py` with Poppler's `pdftotext` on your PATH. Check the generated sections and both résumé buttons before committing.
 
 To make a portable version with all assets embedded, run `python art/standalone.py`. It writes `standalone/index.html`, which works on its own. Keep the modular source as the editable version.
 
@@ -62,3 +62,5 @@ magick -depth 8 -size 1600x1600 rgba:art/poster.raw -resize 1100x1100 -quality 9
 ```
 
 The Inter and DM Mono licenses are included in `fonts/`.
+
+py -m http.server 8000 --bind 127.0.0.1 
